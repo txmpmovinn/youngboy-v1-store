@@ -49,14 +49,40 @@ small{color:#ccc}
 footer{padding:30px;color:#aaa}
 </style>
 </head>
-<body>
+<style>
+.snow {
+  position:fixed;
+  top:-10px;
+  color:white;
+  font-size:18px;
+  pointer-events:none;
+  z-index:9999;
+  animation:fall 8s linear infinite;
+}
+@keyframes fall {
+  to {transform:translateY(110vh);}
+}
+</style>
+
+<script>
+for(let i=0;i<50;i++){
+  let s=document.createElement("div");
+  s.className="snow";
+  s.textContent="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(5+Math.random()*8)+"s";
+  s.style.animationDelay=Math.random()*-10+"s";
+  document.body.appendChild(s);
+}
+</script>
+ <body>
 <header>
  
  <button class="account" onclick="alert('Secure account login is coming soon!')">Account</button>
 </header>
 
 <main>
- <h1>YOUNGBOY V1</h1>
+ 
  <p>🎄 Christmas Edition 🎄</p>
  <p>Welcome to the official YoungBoy V1 Store.</p>
 
